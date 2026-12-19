@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyEvent Photos AI — Guest Portal</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f7f2e8;font-family:Arial,sans-serif}
+header{padding:20px 7%;border-bottom:1px solid #302a1e;color:#d8b45a;font-weight:800;font-size:21px}
+main{max-width:900px;margin:38px auto;padding:0 18px}.intro{text-align:center;margin-bottom:28px}
+h1{font-size:clamp(30px,6vw,48px);margin:10px 0;color:#e0bd67}.intro p,.muted{color:#b9b3a8;line-height:1.6}
+.panel{background:#151518;border:1px solid #40351f;border-radius:14px;padding:24px;margin:18px 0}
+h2{font-size:21px;color:#e0bd67;margin-top:0}.row{display:flex;gap:12px;flex-wrap:wrap}
+button,.upload-label{border:0;border-radius:8px;background:#d8b45a;color:#17130d;padding:12px 18px;font-weight:700;cursor:pointer}
+button.alt{background:transparent;border:1px solid #8a7542;color:#f7f2e8}
+#reader{width:100%;max-width:480px;margin:16px auto;border-radius:10px;overflow:hidden}
+input[type=file]{display:none}.preview{display:block;max-width:100%;max-height:300px;margin:16px auto;border-radius:10px}
+.status{padding:12px;border-radius:8px;background:#211d14;color:#e6d6ad;margin-top:14px;overflow-wrap:anywhere}
+.note{font-size:13px;color:#a9a397;line-height:1.6}.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:#d5cfc4;line-height:1.5}
+.check input{margin-top:4px}footer{text-align:center;color:#777;padding:28px;font-size:13px}
+</style>
+</head>
+<body>
+<header>MyEvent Photos AI</header>
+<main>
+ <div class="intro">
+  <div class="muted">GUEST PHOTO PORTAL</div>
+  <h1>Find your event photos</h1>
+  <p>Scan your event QR code, then choose a selfie to continue.</p>
+ </div>
+ <section class="panel">
+  <h2>Step 1 — Scan event QR code</h2>
+  <p class="muted">Allow camera access and point your camera at the event QR code.</p>
+  <div class="row"><button id="start">Start QR scanner</button><button class="alt" id="stop">Stop scanner</button></div>
+  <div id="reader"></div>
+  <div id="qrStatus" class="status" aria-live="polite">Scanner not started.</div>
+ </section>
+ <section class="panel">
+  <h2>Step 2 — Choose your selfie</h2>
+  <p class="muted">Choose a clear photo of yourself. This demo only previews the image in your browser; it does not upload it.</p>
+  <label class="upload-label" for="selfie">Choose selfie</label>
+  <input id="selfie" type="file" accept="image/*">
+  <img id="preview" class="preview" alt="Selfie preview" hidden>
+  <label class="check"><input id="consent" type="checkbox"> I understand that a future face-matching feature would need my clear permission and should use my photo only for this event.</label>
+  <div id="selfieStatus" class="status" aria-live="polite">No selfie selected.</div>
+ </section>
+ <section class="panel">
+  <h2>What happens next?</h2>
+  <p class="muted">This is the working front-end demo for QR scanning and selfie selection. It does not yet search event photos or perform face recognition. The next development step is a secure backend for event galleries and consent-based photo matching.</p>
+  <p class="note">Privacy: do not use someone else's selfie. For a real event, guests must know what face matching does, agree before it runs, and be able to request deletion.</p>
+ </section>
+</main>
+<footer>Every Moment, Every Memory, Just for You.</footer>
+<script>
+let scanner=null, running=false;
+const qrStatus=document.getElementById('qrStatus');
+document.getElementById('start').addEventListener('click', async()=>{
+ if(!window.Html5Qrcode){qrStatus.textContent='QR scanner library could not load. Check your internet connection.';return;}
+ if(running)return;
+ scanner=new Html5Qrcode('reader');
+ try{
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},
+   decodedText=>{qrStatus.textContent='QR detected: '+decodedText;},
+   ()=>{});
+  running=true;qrStatus.textContent='Camera is on. Point it at the event QR code.';
+ }catch(e){qrStatus.textContent='Could not start camera. Allow camera permission and use HTTPS or localhost.';}
+});
+document.getElementById('stop').addEventListener('click',async()=>{
+ if(scanner&&running){try{await scanner.stop();}catch(e){}running=false;qrStatus.textContent='Scanner stopped.';}
+});
+document.getElementById('selfie').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/')){document.getElementById('selfieStatus').textContent='Please choose an image file.';return;}
+ const url=URL.createObjectURL(file),img=document.getElementById('preview');
+ img.src=url;img.hidden=false;
+ document.getElementById('selfieStatus').textContent='Selfie selected: '+file.name+' (preview only; not uploaded).';
+});
+</script>
+</body></html>

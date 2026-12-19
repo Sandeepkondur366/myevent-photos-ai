@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyEvent Photos AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0b0d;color:#f7f2e8}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #29251d}
+.logo{font-size:22px;font-weight:800;color:#d8b45a}.logo span{color:#fff}
+nav a{color:#ddd;text-decoration:none;margin-left:24px;font-size:14px}
+.hero{min-height:70vh;display:flex;align-items:center;padding:70px 8%;background:radial-gradient(circle at 80% 35%,#473619 0,#17130d 28%,#0b0b0d 65%)}
+.hero-content{max-width:680px}.eyebrow{color:#d8b45a;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:18px 0}
+h1 em{font-style:normal;color:#d8b45a}.lead{color:#c9c3b8;line-height:1.7;font-size:17px;max-width:570px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 22px;border-radius:7px;text-decoration:none;font-weight:700;display:inline-block}
+.primary{background:#d8b45a;color:#17130d}.secondary{border:1px solid #76643a;color:#f7f2e8}
+section{padding:55px 8%}.section-title{text-align:center;font-size:30px;margin:0 0 12px}
+.sub{text-align:center;color:#aaa;margin:0 auto 32px;max-width:600px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#151518;border:1px solid #302b20;border-radius:12px;padding:24px}
+.icon{font-size:28px}.card h3{color:#e2c16e}.card p{color:#aaa;line-height:1.6;font-size:14px}
+.notice{max-width:800px;margin:0 auto;background:#17150f;border:1px solid #514326;border-radius:10px;padding:20px;color:#cfc7b6;line-height:1.6}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #29251d;font-size:13px}
+@media(max-width:600px){header{padding:18px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:55px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MyEvent <span>Photos</span> AI</div>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Your moments, made easy</div>
+  <h1>Every Moment.<br><em>Just for You.</em></h1>
+  <p class="lead">Find the event photos you appear in. Scan the event QR code, upload a selfie with your permission, and view your matched photos in one personal gallery.</p>
+  <div class="buttons">
+   <a class="btn primary" href="#how">Find My Photos</a>
+   <a class="btn secondary" href="#features">Explore Features</a>
+  </div>
+ </div>
+</section>
+<section id="how">
+ <h2 class="section-title">How it works</h2>
+ <p class="sub">A simple guest experience, from the event QR code to your photo gallery.</p>
+ <div class="cards">
+  <article class="card"><div class="icon">📱</div><h3>01. Scan QR</h3><p>Scan the unique QR code shared by the event organiser.</p></article>
+  <article class="card"><div class="icon">🤳</div><h3>02. Add a Selfie</h3><p>Upload a clear selfie and give consent for face matching.</p></article>
+  <article class="card"><div class="icon">✨</div><h3>03. Find Matches</h3><p>The system checks event photos for possible matches.</p></article>
+  <article class="card"><div class="icon">⬇️</div><h3>04. Download</h3><p>Review your matched photos and download the ones you want.</p></article>
+ </div>
+</section>
+<section id="features">
+ <h2 class="section-title">Made for memorable events</h2>
+ <p class="sub">A planned set of tools for photographers, organisers and guests.</p>
+ <div class="cards">
+  <article class="card"><div class="icon">🗂️</div><h3>Event Galleries</h3><p>Keep each wedding, birthday or function organised separately.</p></article>
+  <article class="card"><div class="icon">🔐</div><h3>Private Access</h3><p>Use event-specific access and protect guest photo galleries.</p></article>
+  <article class="card"><div class="icon">📸</div><h3>HD Downloads</h3><p>Let guests save the photos they choose in good quality.</p></article>
+ </div>
+</section>
+<section>
+ <div class="notice"><strong>Privacy first:</strong> Face matching should only run after a guest gives clear permission. Selfies and face data should be protected, used only for the stated event purpose, and deleted when no longer needed. This homepage is a visual prototype; QR scanning, uploads and AI matching still need to be connected.</div>
+</section>
+</main>
+<footer>© 2026 MyEvent Photos AI · Every Moment, Every Memory, Just for You.</footer>
+</body>
+</html>

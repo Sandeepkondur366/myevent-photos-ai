@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyEvent Photos AI — Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f5f1e8;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302a1e}
+.brand{font-weight:800;font-size:21px;color:#d8b45a}.tag{font-size:12px;color:#aaa}
+main{max-width:1050px;margin:30px auto;padding:0 18px}.top h1{font-size:34px;margin:0 0 8px;color:#e0bd67}.top p{color:#aaa;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
+.card{background:#151518;border:1px solid #40351f;border-radius:13px;padding:22px}
+h2{font-size:19px;color:#e0bd67;margin:0 0 16px}
+label{display:block;color:#c9c2b4;font-size:14px;margin:13px 0 6px}
+input{width:100%;padding:12px;border-radius:7px;border:1px solid #51462e;background:#0d0d0f;color:#fff}
+button{background:#d8b45a;color:#17130d;border:0;border-radius:7px;padding:12px 17px;font-weight:700;cursor:pointer;margin-top:14px}
+button.secondary{background:transparent;color:#f5f1e8;border:1px solid #806b3c}
+.drop{border:1px dashed #806b3c;border-radius:10px;padding:22px;text-align:center;color:#bdb5a5;line-height:1.5}
+#photos{display:none}.status{background:#211d14;border-radius:8px;padding:12px;margin-top:13px;color:#e8d9b3;overflow-wrap:anywhere}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:15px}
+.preview-grid img{width:100%;height:105px;object-fit:cover;border-radius:7px;border:1px solid #40351f}
+.small{font-size:12px;color:#918b80;line-height:1.6}.qrbox{padding:14px;background:#211d14;border-radius:8px;margin-top:12px;word-break:break-all}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+</style></head>
+<body>
+<header><div class="brand">MyEvent Photos AI</div><div class="tag">ADMIN DEMO DASHBOARD</div></header>
+<main>
+<div class="top"><h1>Admin Dashboard</h1><p>Create an event and select its photos. This demo keeps the event details and image previews in this browser only.</p></div>
+<div class="grid">
+<section class="card">
+<h2>1. Create event</h2>
+<label for="eventName">Event name</label><input id="eventName" placeholder="e.g. Rahul & Priya Wedding">
+<label for="eventDate">Event date</label><input id="eventDate" type="date">
+<label for="eventCode">Event access code</label><input id="eventCode" placeholder="Create a unique code">
+<button id="saveEvent">Save event details</button>
+<div id="eventStatus" class="status">No event saved yet.</div>
+</section>
+<section class="card">
+<h2>2. Add event photos</h2>
+<label class="drop" for="photos">Choose photos from your device<br><span class="small">You can select multiple image files.</span></label>
+<input id="photos" type="file" accept="image/*" multiple>
+<div id="photoStatus" class="status">No photos selected.</div>
+<div id="previewGrid" class="preview-grid"></div>
+</section>
+<section class="card">
+<h2>3. Guest QR code</h2>
+<p class="small">The QR code should point to the published guest portal for this event. A public link is not available in this local demo, so a real guest QR code cannot be generated yet.</p>
+<div id="qrStatus" class="status">Save event details first. Then connect a hosted guest portal to create a working QR code.</div>
+<button class="secondary" id="copyCode">Copy event access code</button>
+</section>
+</div>
+<section class="card" style="margin-top:18px">
+<h2>Important next step</h2>
+<p class="small">This is a front-end prototype, not a secure production admin system. It has no real login, cloud storage, public event hosting, or AI face matching. Before using real guest photos, add authenticated admin access, secure encrypted storage, clear guest consent, limited retention, and deletion controls. Do not upload private guest images to a public demo.</p>
+</section>
+</main><footer>MyEvent Photos AI · Admin prototype</footer>
+<script>
+let savedCode='';
+document.getElementById('saveEvent').addEventListener('click',()=>{
+ const name=document.getElementById('eventName').value.trim();
+ const date=document.getElementById('eventDate').value;
+ const code=document.getElementById('eventCode').value.trim();
+ if(!name||!date||!code){document.getElementById('eventStatus').textContent='Please enter event name, date and access code.';return;}
+ savedCode=code;
+ document.getElementById('eventStatus').textContent='Event details saved in this browser: '+name+' · '+date+' · Code: '+code;
+ document.getElementById('qrStatus').textContent='Event details ready. A hosted guest portal URL is still needed before generating a working QR code.';
+});
+document.getElementById('photos').addEventListener('change',e=>{
+ const files=Array.from(e.target.files||[]),grid=document.getElementById('previewGrid');
+ grid.innerHTML='';
+ const images=files.filter(f=>f.type.startsWith('image/'));
+ document.getElementById('photoStatus').textContent=images.length+' image(s) selected. Local preview only — files are not uploaded or saved to a server.';
+ images.forEach(file=>{const img=document.createElement('img');img.alt=file.name;img.src=URL.createObjectURL(file);grid.appendChild(img);});
+});
+document.getElementById('copyCode').addEventListener('click',async()=>{
+ const status=document.getElementById('qrStatus');
+ if(!savedCode){status.textContent='Save an event with an access code first.';return;}
+ try{await navigator.clipboard.writeText(savedCode);status.textContent='Event access code copied.';}
+ catch(e){status.textContent='Your event access code is: '+savedCode;}
+});
+</script></body></html>
